@@ -14,6 +14,8 @@ const { Content } = await render(a);
 const d = a.data;
 const video = jenisVideo(d.video);
 const kenyataan = d.category.toLowerCase().includes('kenyataan');
+const idevaw = a.id === '2026-12-24-di-sebalik-cahaya-dan-bahaya-idevaw-2026';
+const [tajukUtama, ...subtajuk] = d.title.split(': ');
 const minit = minitBacaan(a.body ?? '');
 const url = new URL(pautanArtikel(a), Astro.site).toString();
 const huraian = d.ringkasan[0] ?? (a.body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('>'))?.slice(0, 180) ?? '';
@@ -22,11 +24,11 @@ const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean
 ---
 <Base title={d.title} description={huraian} image={d.cover} type="article" halaman="artikel">
   <div class="kemajuan" aria-hidden="true"><span data-kemajuan></span></div>
-  <article>
+  <article class:list={{ idevaw }}>
     <header class="art-kepala">
       {kenyataan ? <span class="lencana-kenyataan">{d.category}</span> : <span class="label">{labelAtas}</span>}
       {kenyataan && d.date && <span class="label">{tarikhPenuh(d.date)}</span>}
-      <h1>{d.title}</h1>
+      <h1>{idevaw && subtajuk.length ? <>{tajukUtama}<span class="subtajuk">{subtajuk.join(': ')}</span></> : d.title}</h1>
       {d.author && (
         <div class="penulis">
           <span class="av" aria-hidden="true">{inisial(d.author)}</span>
@@ -107,3 +109,62 @@ const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean
   {video?.jenis === 'instagram' && <script async src="https://www.instagram.com/embed.js" is:inline></script>}
   <script src="../../scripts/artikel.ts"></script>
 </Base>
+
+<style is:global>
+  .kemajuan:has(+ article.idevaw) span { background: #f36c21; }
+  article.idevaw {
+    --emas: #ff965b;
+    --emas-teks: #c94a16;
+    --jingga: #f36c21;
+    --bata: #a4370c;
+    --dakwat: #1a1a1a;
+    --kertas: #fff8f2;
+    background: var(--kertas);
+    color: var(--dakwat);
+    padding: clamp(28px,5vw,64px) 0 36px;
+  }
+  .idevaw .art-kepala { margin-top: 0; gap: 22px; }
+  .idevaw .art-kepala .label { display:flex; align-items:center; gap:12px; color:var(--bata); font-weight:700; }
+  .idevaw .art-kepala .label::before { content:""; width:36px; height:3px; background:var(--jingga); }
+  .idevaw .art-kepala h1 {
+    font: 400 clamp(54px,9vw,92px)/.98 var(--f-serif);
+    letter-spacing:-.035em; text-wrap:balance; color:#c94a16;
+  }
+  .idevaw .subtajuk {
+    display:block; margin-top:20px; font:600 clamp(17px,2vw,21px)/1.35 system-ui,sans-serif;
+    color:var(--dakwat); letter-spacing:-.02em; text-wrap:balance;
+  }
+  .idevaw .penulis .av { background:var(--bata); }
+  .idevaw .penulis small { color:#695043; line-height:1.5; }
+  .idevaw .art-gambar img { border-bottom:5px solid var(--jingga); }
+  .idevaw .art-gambar figcaption { color:#644a3a; font-size:12px; }
+  .idevaw .ringkasan { border-top:4px solid var(--jingga); padding:24px clamp(18px,4vw,32px) 6px; }
+  .idevaw .ringkasan h2 { color:var(--emas); font-size:34px; }
+  .idevaw .ringkasan a { color:var(--kertas); }
+  .idevaw .prosa h2 {
+    margin:48px 0 18px; padding-top:18px; text-wrap:balance;
+    font-size:clamp(25px,4vw,34px); color:var(--bata);
+    background:linear-gradient(to right,var(--jingga) 54px,#e9cebc 54px) top left / 100% 2px no-repeat;
+  }
+  .idevaw .prosa blockquote {
+    background:#ffeadb; border-left:5px solid var(--jingga);
+    padding:clamp(20px,4vw,36px); margin:36px 0; line-height:1.23; text-wrap:pretty;
+  }
+  .idevaw .prosa figure a { display:block; border-radius:14px; overflow:hidden; background:#ffeadb; }
+  .idevaw .prosa figure a:focus-visible { outline:3px solid var(--bata); outline-offset:3px; }
+  .idevaw .prosa figcaption { color:#634431; font: 500 14px/1.55 system-ui,sans-serif; }
+  .idevaw .tag li { color:var(--bata); border-color:#e4b498; }
+  @media (min-width: 960px) {
+    article.idevaw {
+      display:grid; grid-template-columns:repeat(2,minmax(0,540px)); justify-content:center;
+      align-items:center; column-gap:5vw; padding-inline:5vw;
+    }
+    .idevaw .art-kepala { width:100%; margin:0; }
+    .idevaw .art-gambar { width:100%; max-width:430px !important; }
+    .idevaw .art-badan { grid-column:1/-1; margin-top:24px; }
+  }
+  @media (prefers-reduced-motion:no-preference) and (hover:hover) {
+    .idevaw .prosa figure img { transition:transform .35s ease; }
+    .idevaw .prosa figure a:hover img { transform:scale(1.035); }
+  }
+</style>
