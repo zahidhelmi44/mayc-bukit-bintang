@@ -49,6 +49,7 @@ const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean
             <a href="#mula">↑ Kembali ke atas</a>
           </nav>
           <div class="teks" id="isi">
+            <p class="nama-program">{d.title.split(': ').slice(1).join(': ')}</p>
             <div class="kredit">
               <div><strong>{d.author}</strong><small>{d.authorRole}</small></div>
               <small>{d.date && tarikhPenuh(d.date)}<br/>{minit} min bacaan</small>
@@ -163,11 +164,11 @@ body:has(.idevaw) .header-dalam {height:68px}
 .idevaw .menara {position:absolute;inset:0 0 0 auto;width:58%;background:#090908;z-index:-1}
 .idevaw .menara img {width:100%;height:100%;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 87%,transparent)}
 .idevaw .menara:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090908 0%,transparent 17%)}
-.idevaw .kulit {margin-left:max(6vw,calc(50% - 660px));padding:50px 0;width:45%}
+.idevaw .kulit {margin-left:max(6vw,calc(50% - 660px));padding:38px 0;width:45%}
 .idevaw .kod,.idevaw .lokasi,.idevaw .indeks strong,.idevaw .indeks span,.idevaw .teks small {font:500 11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.12em}
 .idevaw .kod {display:flex;align-items:center;gap:14px;color:var(--api)}
 .idevaw .kod i {height:1px;width:48px;background:currentColor}
-.idevaw .malam h1 {font:400 clamp(84px,min(10vw,16vh),158px)/.86 var(--f-serif);letter-spacing:-.035em;margin:30px 0}
+.idevaw .malam h1 {font:400 clamp(84px,min(10vw,16vh),158px)/.98 var(--f-serif);letter-spacing:-.035em;margin:24px 0}
 .idevaw .malam em {color:var(--api);font-weight:400}
 .idevaw .malam h1 span {font-size:.62em;font-style:italic}
 .idevaw .kulit p {font-size:clamp(17px,1.36vw,21px);line-height:1.48;max-width:39ch;color:#ded6ce;margin:0}
@@ -183,6 +184,7 @@ body:has(.idevaw) .header-dalam {height:68px}
 .idevaw .indeks strong {display:block;margin-bottom:18px;color:var(--bata)}
 .idevaw .indeks a {display:flex;gap:13px;font-size:14px;line-height:1.3;padding:15px 0;border-top:1px solid #e4d8cb;color:#62554a}
 .idevaw .indeks a:is(:hover,[aria-current]) {color:var(--bata);border-color:currentColor;font-weight:700}
+.idevaw .nama-program {font:italic 400 clamp(26px,3vw,38px)/1.15 var(--f-serif);color:var(--bata);margin:0 0 20px;text-wrap:balance}
 .idevaw .kredit {display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:24px;border-bottom:1px solid #dacabc}
 .idevaw .teks small {display:block;letter-spacing:.04em;color:#725640}
 .idevaw .kredit>small {text-align:right}
