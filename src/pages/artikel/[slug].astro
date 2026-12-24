@@ -10,25 +10,67 @@ export async function getStaticPaths() {
 }
 interface Props { a: Artikel; seterusnya: Artikel }
 const { a, seterusnya } = Astro.props;
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
 const d = a.data;
 const video = jenisVideo(d.video);
 const kenyataan = d.category.toLowerCase().includes('kenyataan');
 const idevaw = a.id === '2026-12-24-di-sebalik-cahaya-dan-bahaya-idevaw-2026';
-const [tajukUtama, ...subtajuk] = d.title.split(': ');
+const bab = headings.filter(h => h.depth === 2);
 const minit = minitBacaan(a.body ?? '');
 const url = new URL(pautanArtikel(a), Astro.site).toString();
 const huraian = d.ringkasan[0] ?? (a.body ?? '').split('\n').find((l) => l.trim() && !l.startsWith('>'))?.slice(0, 180) ?? '';
 const teksKongsi = encodeURIComponent(`${d.title}\n${url}`);
 const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean).join(' — ');
 ---
-<Base title={d.title} description={huraian} image={d.cover} type="article" halaman="artikel">
+<Base title={d.title} description={huraian} image={d.cover} type="article" halaman="artikel" barBawah={!idevaw}>
   <div class="kemajuan" aria-hidden="true"><span data-kemajuan></span></div>
   <article class:list={{ idevaw }}>
+    {idevaw ? (
+      <>
+        <header class="malam" id="mula">
+          <a class="menara" href={d.cover} aria-label="Besarkan foto Menara Kuala Lumpur">
+            <img src={d.cover} alt={d.coverAlt} width="684" height="867" fetchpriority="high" />
+          </a>
+          <div class="kulit">
+            <div class="kod">Esei foto <i></i> IDEVAW 2026</div>
+            <h1>Di Sebalik <br/><em>Cahaya</em> <br/><span>dan</span> Bahaya</h1>
+            <p>Pada malam Menara Kuala Lumpur menyala jingga, saya memegang sekeping papan tanda dengan nama seorang wanita.</p>
+            <div class="pintu">
+              <a href="#isi"><b aria-hidden="true">↓</b> Baca kisah</a>
+              <a href={d.cover} data-album><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect x="4" y="2" width="14" height="13" rx="1"/><path d="M1 5v13h14M4 12l5-5 4 4 2-2 3 3"/><circle cx="14" cy="6" r="1"/></svg>11 foto</a>
+            </div>
+          </div>
+          <div class="lokasi">Menara Kuala Lumpur <span> / </span> 25 Nov 2026</div>
+        </header>
+        <div class="bacaan">
+          <nav aria-label="Bab dalam esei" class="indeks">
+            <strong>Dalam kisah ini</strong>
+            {bab.map((h,i)=><a href={'#'+h.slug}><span>0{i+1}</span>{h.text}</a>)}
+            <a href="#mula">↑ Kembali ke atas</a>
+          </nav>
+          <div class="teks" id="isi">
+            <div class="kredit">
+              <div><strong>{d.author}</strong><small>{d.authorRole}</small></div>
+              <small>{d.date && tarikhPenuh(d.date)}<br/>{minit} min bacaan</small>
+            </div>
+            <div class="prosa" data-prosa><Content /></div>
+            <a href="#mula" class="pulang">Kembali ke atas ↑</a>
+          </div>
+        </div>
+        <dialog class="album" aria-label="Galeri foto IDEVAW 2026">
+          <div><button type="button" data-close aria-label="Tutup galeri">×</button>
+            <img alt="" />
+            <footer><button type="button" data-prev aria-label="Foto sebelumnya">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" data-next aria-label="Foto seterusnya">→</button></footer>
+          </div>
+        </dialog>
+      </>
+    ) : (<>
     <header class="art-kepala">
       {kenyataan ? <span class="lencana-kenyataan">{d.category}</span> : <span class="label">{labelAtas}</span>}
       {kenyataan && d.date && <span class="label">{tarikhPenuh(d.date)}</span>}
-      <h1>{idevaw && subtajuk.length ? <>{tajukUtama}<span class="subtajuk">{subtajuk.join(': ')}</span></> : d.title}</h1>
+      <h1>{d.title}</h1>
       {d.author && (
         <div class="penulis">
           <span class="av" aria-hidden="true">{inisial(d.author)}</span>
@@ -77,6 +119,7 @@ const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean
       </div>
       {d.tags.length > 0 && <ul class="tag">{d.tags.map((t) => <li>#{t}</li>)}</ul>}
     </div>
+    </>)}
   </article>
 
   <section class="kongsi" aria-label="Kongsi artikel">
@@ -111,60 +154,122 @@ const labelAtas = [d.category, d.date ? tarikhPenuh(d.date) : ''].filter(Boolean
 </Base>
 
 <style is:global>
-  .kemajuan:has(+ article.idevaw) span { background: #f36c21; }
-  article.idevaw {
-    --emas: #ff965b;
-    --emas-teks: #c94a16;
-    --jingga: #f36c21;
-    --bata: #a4370c;
-    --dakwat: #1a1a1a;
-    --kertas: #fff8f2;
-    background: var(--kertas);
-    color: var(--dakwat);
-    padding: clamp(28px,5vw,64px) 0 36px;
-  }
-  .idevaw .art-kepala { margin-top: 0; gap: 22px; }
-  .idevaw .art-kepala .label { display:flex; align-items:center; gap:12px; color:var(--bata); font-weight:700; }
-  .idevaw .art-kepala .label::before { content:""; width:36px; height:3px; background:var(--jingga); }
-  .idevaw .art-kepala h1 {
-    font: 400 clamp(54px,9vw,92px)/.98 var(--f-serif);
-    letter-spacing:-.035em; text-wrap:balance; color:#c94a16;
-  }
-  .idevaw .subtajuk {
-    display:block; margin-top:20px; font:600 clamp(17px,2vw,21px)/1.35 system-ui,sans-serif;
-    color:var(--dakwat); letter-spacing:-.02em; text-wrap:balance;
-  }
-  .idevaw .penulis .av { background:var(--bata); }
-  .idevaw .penulis small { color:#695043; line-height:1.5; }
-  .idevaw .art-gambar img { border-bottom:5px solid var(--jingga); }
-  .idevaw .art-gambar figcaption { color:#644a3a; font-size:12px; }
-  .idevaw .ringkasan { border-top:4px solid var(--jingga); padding:24px clamp(18px,4vw,32px) 6px; }
-  .idevaw .ringkasan h2 { color:var(--emas); font-size:34px; }
-  .idevaw .ringkasan a { color:var(--kertas); }
-  .idevaw .prosa h2 {
-    margin:48px 0 18px; padding-top:18px; text-wrap:balance;
-    font-size:clamp(25px,4vw,34px); color:var(--bata);
-    background:linear-gradient(to right,var(--jingga) 54px,#e9cebc 54px) top left / 100% 2px no-repeat;
-  }
-  .idevaw .prosa blockquote {
-    background:#ffeadb; border-left:5px solid var(--jingga);
-    padding:clamp(20px,4vw,36px); margin:36px 0; line-height:1.23; text-wrap:pretty;
-  }
-  .idevaw .prosa figure a { display:block; border-radius:14px; overflow:hidden; background:#ffeadb; }
-  .idevaw .prosa figure a:focus-visible { outline:3px solid var(--bata); outline-offset:3px; }
-  .idevaw .prosa figcaption { color:#634431; font: 500 14px/1.55 system-ui,sans-serif; }
-  .idevaw .tag li { color:var(--bata); border-color:#e4b498; }
-  @media (min-width: 960px) {
-    article.idevaw {
-      display:grid; grid-template-columns:repeat(2,minmax(0,540px)); justify-content:center;
-      align-items:center; column-gap:5vw; padding-inline:5vw;
-    }
-    .idevaw .art-kepala { width:100%; margin:0; }
-    .idevaw .art-gambar { width:100%; max-width:430px !important; }
-    .idevaw .art-badan { grid-column:1/-1; margin-top:24px; }
-  }
-  @media (prefers-reduced-motion:no-preference) and (hover:hover) {
-    .idevaw .prosa figure img { transition:transform .35s ease; }
-    .idevaw .prosa figure a:hover img { transform:scale(1.035); }
-  }
+body:has(.idevaw) .header { background:#090908; position:relative; border-bottom:1px solid #ffffff20 }
+body:has(.idevaw) .pil-acara {display:none}
+body:has(.idevaw) .header-dalam {height:68px}
+.kemajuan:has(+ .idevaw) span {background:#ff792e}
+.idevaw {--api:#ff803c;--bata:#ac3d10;--emas-teks:var(--bata);background:#fff9f2;color:#211a16}
+.idevaw .malam {isolation:isolate;position:relative;overflow:hidden;background:#090908;color:#fff9ef;min-height:clamp(680px,calc(100svh - 68px),960px);display:flex;align-items:center}
+.idevaw .menara {position:absolute;inset:0 0 0 auto;width:58%;background:#090908;z-index:-1}
+.idevaw .menara img {width:100%;height:100%;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 87%,transparent)}
+.idevaw .menara:after {content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090908 0%,transparent 17%)}
+.idevaw .kulit {margin-left:max(6vw,calc(50% - 660px));padding:50px 0;width:45%}
+.idevaw .kod,.idevaw .lokasi,.idevaw .indeks strong,.idevaw .indeks span,.idevaw .teks small {font:500 11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.12em}
+.idevaw .kod {display:flex;align-items:center;gap:14px;color:var(--api)}
+.idevaw .kod i {height:1px;width:48px;background:currentColor}
+.idevaw .malam h1 {font:400 clamp(84px,min(10vw,16vh),158px)/.86 var(--f-serif);letter-spacing:-.035em;margin:30px 0}
+.idevaw .malam em {color:var(--api);font-weight:400}
+.idevaw .malam h1 span {font-size:.62em;font-style:italic}
+.idevaw .kulit p {font-size:clamp(17px,1.36vw,21px);line-height:1.48;max-width:39ch;color:#ded6ce;margin:0}
+.idevaw .pintu,.idevaw .pintu a {display:flex;align-items:center;gap:12px}
+.idevaw .pintu {gap:30px;margin-top:32px;font-size:16px;font-weight:600}
+.idevaw .pintu a {min-height:48px}
+.idevaw .pintu b,.idevaw .album button {display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--api);color:#0b0907;font:400 25px/1 system-ui;border:0;cursor:pointer}
+.idevaw .pintu a:hover {color:var(--api)}
+.idevaw .lokasi {position:absolute;bottom:20px;right:5%;color:#f1dfca;font-size:10px}
+.idevaw .lokasi span {color:var(--api);margin:0 10px}
+.idevaw .bacaan {width:min(1120px,90%);margin:auto;display:grid;grid-template-columns:220px minmax(0,680px);gap:7vw;padding:80px 0}
+.idevaw .indeks {position:sticky;top:54px;align-self:start}
+.idevaw .indeks strong {display:block;margin-bottom:18px;color:var(--bata)}
+.idevaw .indeks a {display:flex;gap:13px;font-size:14px;line-height:1.3;padding:15px 0;border-top:1px solid #e4d8cb;color:#62554a}
+.idevaw .indeks a:is(:hover,[aria-current]) {color:var(--bata);border-color:currentColor;font-weight:700}
+.idevaw .kredit {display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:24px;border-bottom:1px solid #dacabc}
+.idevaw .teks small {display:block;letter-spacing:.04em;color:#725640}
+.idevaw .kredit>small {text-align:right}
+.idevaw .prosa {font-size:clamp(18px,1.48vw,21px);line-height:1.72;counter-reset:bab}
+.idevaw .prosa>p:first-child {font-size:1.15em}
+.idevaw .prosa>p:first-child:first-letter {float:left;font:400 4em/.82 var(--f-serif);margin:5px 10px 0 0;color:var(--bata)}
+.idevaw .prosa h2 {font:400 clamp(40px,4.8vw,66px)/1.02 var(--f-serif);margin:64px 0 24px;letter-spacing:-.02em;text-wrap:balance}
+.idevaw .prosa h2:before {counter-increment:bab;content:"0" counter(bab);display:block;font:500 13px var(--f-mono);color:var(--bata);margin-bottom:16px;background:linear-gradient(#d9b9a2,#d9b9a2) right center/ calc(100% - 36px) 1px no-repeat}
+.idevaw .prosa blockquote {background:#17120f;color:#fff7ef;padding:clamp(26px,5vw,58px);margin:46px 0;font-size:clamp(32px,3.4vw,46px);--emas-teks:var(--api);border-top:4px solid var(--api)}
+.idevaw .prosa figure a {display:block;cursor:zoom-in}
+.idevaw .prosa figure img {border-radius:3px}
+.idevaw .prosa figcaption {font:400 14px/1.5 var(--f-utama);color:#675347}
+.idevaw .pulang {display:inline-block;margin-top:24px;color:var(--bata)}
+.idevaw .album {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#090908;color:white}
+body:has(.album[open]) {overflow:hidden}
+.idevaw .album>div {height:100%;display:grid;grid-template-rows:54px minmax(0,1fr) auto;padding:12px;gap:10px}
+.idevaw .album img {width:100%;height:100%;object-fit:contain}
+.idevaw .album footer {display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:center;margin:auto;width:min(760px,100%);padding:8px 0 16px;font-size:14px}
+.idevaw .album button {flex:none;background:#292522;color:white;justify-self:end}
+.idevaw .album button:hover {background:var(--api);color:black}
+@media(max-width:900px){
+.idevaw .bacaan {display:block;max-width:680px;padding:42px 0}
+.idevaw .indeks {position:static;margin-bottom:36px}
+.idevaw .indeks a:last-child {display:none}
+.idevaw .teks small {font-size:10px}
+.idevaw .kredit>small {flex:none}
+}
+@media(max-width:740px){
+.idevaw .malam {display:block;min-height:0}
+.idevaw .menara {position:relative;display:block;width:100%;height:min(112vw,56svh);z-index:0}
+.idevaw .menara img {mask-image:none}
+.idevaw .kulit {position:relative;margin:-8px auto 0;width:89%;padding:0 0 38px}
+.idevaw .malam h1 {font-size:clamp(46px,14.4vw,94px);margin:18px 0;line-height:.94}
+.idevaw .malam h1 br:first-of-type {display:none}
+
+.idevaw .lokasi {position:static;padding:15px 5.5%;border-top:1px solid #ffffff25}
+.idevaw .pintu {margin-top:22px}
+.idevaw .kod {font-size:10px}
+.idevaw .prosa figure>div {align-items:start!important}
+}
+@media(prefers-reduced-motion:no-preference){
+.idevaw .kulit {animation:terbit-idevaw .7s ease-out}
+@keyframes terbit-idevaw {from {opacity:0;transform:translateY(14px)}}
+}
 </style>
+<script>
+const story = document.querySelector('article.idevaw');
+if (story) {
+  const links = Array.from(story.querySelectorAll<HTMLAnchorElement>('.menara, .prosa figure a'));
+  const dialog = story.querySelector<HTMLDialogElement>('.album')!;
+  const photo = dialog.querySelector('img')!;
+  let current = 0;
+  function show(n:number) {
+    current = (n + links.length) % links.length;
+    photo.src = links[current].href;
+    photo.alt = links[current].querySelector('img')?.alt || '';
+    dialog.querySelector('span')!.textContent = (current+1) + ' / ' + links.length + ' · ' + photo.alt;
+  }
+  [...links, story.querySelector<HTMLAnchorElement>('[data-album]')!].forEach((link,i)=>{
+    link.addEventListener('click',e=>{
+      if(e.metaKey || e.ctrlKey || e.shiftKey || !dialog.showModal) return;
+      e.preventDefault();
+      show(i);
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector('[data-close]')!.addEventListener('click',()=>dialog.close());
+  dialog.querySelector('[data-prev]')!.addEventListener('click',()=>show(current-1));
+  dialog.querySelector('[data-next]')!.addEventListener('click',()=>show(current+1));
+  dialog.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight') show(current+1);
+    if(e.key==='ArrowLeft') show(current-1);
+  });
+  let start=0;
+  photo.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});
+  photo.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-start;
+    if(Math.abs(dx)>65) show(current+(dx<0?1:-1));
+  },{passive:true});
+  const chapters=Array.from(story.querySelectorAll('.prosa h2'));
+  const nav=story.querySelectorAll('.indeks a');
+  function activeChapter(){
+    let active=-1;
+    chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.36)active=i;});
+    nav.forEach((el,i)=>{if(i===active)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current');});
+  }
+  activeChapter();
+  window.addEventListener('scroll',activeChapter,{passive:true});
+}
+</script>
