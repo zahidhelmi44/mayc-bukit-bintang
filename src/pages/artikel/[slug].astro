@@ -168,9 +168,9 @@ body:has(.idevaw) .header-dalam {height:68px}
 .idevaw .kod,.idevaw .lokasi,.idevaw .indeks strong,.idevaw .indeks span,.idevaw .teks small {font:500 11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.12em}
 .idevaw .kod {display:flex;align-items:center;gap:14px;color:var(--api)}
 .idevaw .kod i {height:1px;width:48px;background:currentColor}
-.idevaw .malam h1 {font:400 clamp(84px,min(10vw,16vh),158px)/.98 var(--f-serif);letter-spacing:-.035em;margin:24px 0}
-.idevaw .malam em {color:var(--api);font-weight:400}
-.idevaw .malam h1 span {font-size:.62em;font-style:italic}
+.idevaw .malam h1 {font:700 clamp(60px,min(8.15vw,13vh),126px)/.98 var(--f-utama);letter-spacing:-.055em;margin:24px 0}
+.idevaw .malam em {color:var(--api);font-weight:inherit;font-style:normal}
+.idevaw .malam h1 span {font-size:.66em;font-weight:500;letter-spacing:-.045em}
 .idevaw .kulit p {font-size:clamp(17px,1.36vw,21px);line-height:1.48;max-width:39ch;color:#ded6ce;margin:0}
 .idevaw .pintu,.idevaw .pintu a {display:flex;align-items:center;gap:12px}
 .idevaw .pintu {gap:30px;margin-top:32px;font-size:16px;font-weight:600}
@@ -184,16 +184,15 @@ body:has(.idevaw) .header-dalam {height:68px}
 .idevaw .indeks strong {display:block;margin-bottom:18px;color:var(--bata)}
 .idevaw .indeks a {display:flex;gap:13px;font-size:14px;line-height:1.3;padding:15px 0;border-top:1px solid #e4d8cb;color:#62554a}
 .idevaw .indeks a:is(:hover,[aria-current]) {color:var(--bata);border-color:currentColor;font-weight:700}
-.idevaw .nama-program {font:italic 400 clamp(26px,3vw,38px)/1.15 var(--f-serif);color:var(--bata);margin:0 0 20px;text-wrap:balance}
+.idevaw .nama-program {font:650 clamp(22px,2.5vw,32px)/1.15 var(--f-utama);letter-spacing:-.025em;color:var(--bata);margin:0 0 20px;text-wrap:balance}
 .idevaw .kredit {display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:24px;border-bottom:1px solid #dacabc}
 .idevaw .teks small {display:block;letter-spacing:.04em;color:#725640}
 .idevaw .kredit>small {text-align:right}
-.idevaw .prosa {font-size:clamp(18px,1.48vw,21px);line-height:1.72;counter-reset:bab}
+.idevaw .prosa {font-size:clamp(17px,1.45vw,19px);line-height:1.75;counter-reset:bab}
 .idevaw .prosa>p:first-child {font-size:1.15em}
-.idevaw .prosa>p:first-child:first-letter {float:left;font:400 4em/.82 var(--f-serif);margin:5px 10px 0 0;color:var(--bata)}
-.idevaw .prosa h2 {font:400 clamp(40px,4.8vw,66px)/1.02 var(--f-serif);margin:64px 0 24px;letter-spacing:-.02em;text-wrap:balance}
+.idevaw .prosa h2 {font:700 clamp(30px,3.45vw,46px)/1.09 var(--f-utama);margin:64px 0 24px;letter-spacing:-.02em;text-wrap:balance}
 .idevaw .prosa h2:before {counter-increment:bab;content:"0" counter(bab);display:block;font:500 13px var(--f-mono);color:var(--bata);margin-bottom:16px;background:linear-gradient(#d9b9a2,#d9b9a2) right center/ calc(100% - 36px) 1px no-repeat}
-.idevaw .prosa blockquote {background:#17120f;color:#fff7ef;padding:clamp(26px,5vw,58px);margin:46px 0;font-size:clamp(32px,3.4vw,46px);--emas-teks:var(--api);border-top:4px solid var(--api)}
+.idevaw .prosa blockquote {background:#17120f;color:#fff7ef;padding:clamp(26px,5vw,58px);margin:46px 0;font:550 clamp(24px,2.55vw,34px)/1.28 var(--f-utama);letter-spacing:-.02em;--emas-teks:var(--api);border-top:4px solid var(--api)}
 .idevaw .prosa figure a {display:block;cursor:zoom-in}
 .idevaw .prosa figure img {border-radius:3px}
 .idevaw .prosa figcaption {font:400 14px/1.5 var(--f-utama);color:#675347}
@@ -214,11 +213,11 @@ body:has(.album[open]) {overflow:hidden}
 }
 @media(max-width:740px){
 .idevaw .malam {display:block;min-height:0}
-.idevaw .menara {position:relative;display:block;width:100%;height:min(112vw,56svh);z-index:0}
+.idevaw .menara {position:relative;display:block;width:100%;height:min(105vw,49svh);z-index:0}
 .idevaw .menara img {mask-image:none}
 .idevaw .kulit {position:relative;margin:-8px auto 0;width:89%;padding:0 0 38px}
-.idevaw .malam h1 {font-size:clamp(46px,14.4vw,94px);margin:18px 0;line-height:.94}
-.idevaw .malam h1 br:first-of-type {display:none}
+.idevaw .malam h1 {font-size:clamp(44px,13.4vw,82px);margin:18px 0;line-height:1}
+.idevaw .kulit p {font-size:16px;line-height:1.45}
 
 .idevaw .lokasi {position:static;padding:15px 5.5%;border-top:1px solid #ffffff25}
 .idevaw .pintu {margin-top:22px}
